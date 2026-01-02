@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CI/CD Home | Failure Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Header with Range Filter -->
+        <header style="display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <h1><a href="/" style="text-decoration: none; color: inherit;">Pipeline Overview</a></h1>
+                <p class="subtitle">Monitor your CI/CD health and performance trends. <a href="/"
+                        style="color: var(--accent-primary); font-size: 0.8rem;">(Back to Analyzer)</a></p>
+            </div>
+
+            <div class="analyzer-box" style="margin-top: 0; padding: 0.5rem;">
+                <label for="range-select"
+                    style="color: var(--text-secondary); margin-right: 0.5rem; font-size: 0.9rem;">Range:</label>
+                <select id="range-select">
+                    <option value="all">All Time</option>
+                    <option value="90">Last 90 Days</option>
+                    <option value="30">Last 30 Days</option>
+                    <option value="7">Last 7 Days</option>
+                </select>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="card">
+                <h2>Total Runs</h2>
+                <div class="value" id="total-pipelines">-</div>
+            </div>
+            <div class="card">
+                <h2>Success Rate</h2>
+                <div class="value" id="success-rate">-</div>
+            </div>
+            <div class="card">
+                <h2>Avg Duration</h2>
+                <div class="value" id="avg-time">-</div>
+            </div>
+        </div>
+
+        <!-- Charts Dashboard (3 Columns now) -->
+        <div class="charts-container" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem;">
+            <div class="chart-card">
+                <h3>Pipeline Status</h3>
+                <div class="canvas-container">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>Daily Volume</h3>
+                <div class="canvas-container">
+                    <canvas id="volumeChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>Duration Trend</h3>
+                <div class="canvas-container">
+                    <canvas id="timeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Runs Table (Slidable) -->
+        <div class="data-table-container">
+            <div class="data-table-header">
+                <h2>Recent Execution History</h2>
+            </div>
+            <!-- Wrapper for horizontal slide -->
+            <div style="overflow-x: auto; white-space: nowrap;">
+                <table id="runs-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Workflow</th>
+                            <th>Status</th>
+                            <th>Duration</th>
+                            <th>Date</th>
+                            <th>Branch</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Home Page Logic -->
+    <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+</body>
+
+</html>

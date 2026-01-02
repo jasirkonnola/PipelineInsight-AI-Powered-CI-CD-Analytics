@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CI/CD Insights | Failure Prediction</title>
+    <!-- Favicon (Optional) -->
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Hero Section -->
+        <header>
+            <h1>CI/CD Insights</h1>
+            <p class="subtitle">AI-powered analytics for your continuous integration pipelines. Predict failures,
+                optimize build times, and visualize success rates.</p>
+
+            <div class="analyzer-box">
+                <select id="provider" aria-label="Select Provider">
+                    <option value="github">GitHub</option>
+                    <option value="gitlab">GitLab</option>
+                </select>
+                <input type="text" id="owner" placeholder="Owner (e.g. facebook)" aria-label="Repository Owner">
+                <input type="text" id="repo" placeholder="Repository (e.g. react)" aria-label="Repository Name">
+                <button onclick="fetchRepo()" id="analyze-btn" class="btn-primary">
+                    Analyze Pipeline
+                </button>
+                <a href="/home"
+                    style="margin-left: 1rem; color: var(--accent-secondary); text-decoration: none; font-size: 0.9rem;">Go
+                    to Premium Dashboard &rarr;</a>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="card">
+                <h2>Total Pipeline Runs</h2>
+                <div class="value" id="total-pipelines">-</div>
+            </div>
+            <div class="card">
+                <h2>Success Rate</h2>
+                <div class="value" id="success-rate">-</div>
+            </div>
+            <div class="card">
+                <h2>Avg Build Time</h2>
+                <div class="value" id="avg-time">-</div>
+            </div>
+        </div>
+
+        <!-- Charts Dashboard -->
+        <div class="charts-container">
+            <div class="chart-card">
+                <h3>Pipeline Status</h3>
+                <div class="canvas-container">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>Build Duration Trends</h3>
+                <div class="canvas-container">
+                    <canvas id="timeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Runs Table -->
+        <div class="data-table-container">
+            <div class="data-table-header">
+                <h2>Recent Executions</h2>
+            </div>
+            <table id="runs-table">
+                <thead>
+                    <tr>
+                        <th width="15%">ID</th>
+                        <th width="30%">Workflow</th>
+                        <th width="20%">Status</th>
+                        <th width="15%">Duration</th>
+                        <th width="20%">Branch</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Main Logic -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
